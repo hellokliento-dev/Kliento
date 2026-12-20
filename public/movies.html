@@ -1,0 +1,24 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Movies · Kliento</title><link rel="icon" href="/favicon.ico"><link rel="stylesheet" href="/style.css"></head><body>
+<header class="top"><a class="logo" href="/">klient<span>o</span></a><nav><a href="/games">Games</a><a href="/books">Books</a><a href="/movies" class="on">Movies</a></nav></header>
+<main class="wrap"><h1>Movies</h1><p class="sub">Classic films in the public domain. Click one to watch.</p>
+<div class="grid"><button class="movie" data-id="his_girl_friday" data-t="His Girl Friday"><div class="poster" style="background-image:url(https://archive.org/services/img/his_girl_friday)"></div><h3>His Girl Friday</h3><p>1940 · Comedy</p></button>
+<button class="movie" data-id="house_on_haunted_hill_ipod" data-t="House on Haunted Hill"><div class="poster" style="background-image:url(https://archive.org/services/img/house_on_haunted_hill_ipod)"></div><h3>House on Haunted Hill</h3><p>1959 · Horror</p></button>
+<button class="movie" data-id="TheLittleShopOfHorrors1960" data-t="The Little Shop of Horrors"><div class="poster" style="background-image:url(https://archive.org/services/img/TheLittleShopOfHorrors1960)"></div><h3>The Little Shop of Horrors</h3><p>1960 · Comedy / Horror</p></button>
+<button class="movie" data-id="ThePhantomoftheOpera" data-t="The Phantom of the Opera"><div class="poster" style="background-image:url(https://archive.org/services/img/ThePhantomoftheOpera)"></div><h3>The Phantom of the Opera</h3><p>1925 · Horror · Silent</p></button>
+<button class="movie" data-id="lost_world" data-t="The Lost World"><div class="poster" style="background-image:url(https://archive.org/services/img/lost_world)"></div><h3>The Lost World</h3><p>1925 · Adventure · Silent</p></button>
+<button class="movie" data-id="gullivers_travels1939" data-t="Gulliver's Travels"><div class="poster" style="background-image:url(https://archive.org/services/img/gullivers_travels1939)"></div><h3>Gulliver's Travels</h3><p>1939 · Animated</p></button>
+<button class="movie" data-id="mclintok_widescreen" data-t="McLintock!"><div class="poster" style="background-image:url(https://archive.org/services/img/mclintok_widescreen)"></div><h3>McLintock!</h3><p>1963 · Western</p></button>
+<button class="movie" data-id="charlie_chaplin_film_fest" data-t="Charlie Chaplin Festival"><div class="poster" style="background-image:url(https://archive.org/services/img/charlie_chaplin_film_fest)"></div><h3>Charlie Chaplin Festival</h3><p>1938 · Comedy</p></button>
+<button class="movie" data-id="TheFlyingDeuces" data-t="The Flying Deuces"><div class="poster" style="background-image:url(https://archive.org/services/img/TheFlyingDeuces)"></div><h3>The Flying Deuces</h3><p>1939 · Comedy</p></button>
+<button class="movie" data-id="meet_john_doe" data-t="Meet John Doe"><div class="poster" style="background-image:url(https://archive.org/services/img/meet_john_doe)"></div><h3>Meet John Doe</h3><p>1941 · Drama</p></button>
+<button class="movie" data-id="20000LeaguesUndertheSea" data-t="20,000 Leagues Under the Sea"><div class="poster" style="background-image:url(https://archive.org/services/img/20000LeaguesUndertheSea)"></div><h3>20,000 Leagues Under the Sea</h3><p>1916 · Adventure · Silent</p></button>
+<button class="movie" data-id="DasKabinettdesDoktorCaligariTheCabinetofDrCaligari" data-t="The Cabinet of Dr. Caligari"><div class="poster" style="background-image:url(https://archive.org/services/img/DasKabinettdesDoktorCaligariTheCabinetofDrCaligari)"></div><h3>The Cabinet of Dr. Caligari</h3><p>1919 · Horror · Silent</p></button></div></main>
+<div class="player" id="player"><div class="box"><div class="bar"><h3 id="ptitle"></h3><button onclick="closeP()">✕ Close</button></div><div class="frame" id="pframe"></div></div></div>
+<footer>© 2026 Kliento · Films stream from the Internet Archive's public-domain collection.</footer>
+<script>
+const P=document.getElementById("player"),F=document.getElementById("pframe");
+document.querySelectorAll(".movie").forEach(b=>b.onclick=()=>{document.getElementById("ptitle").textContent=b.dataset.t;F.innerHTML='<iframe src="https://archive.org/embed/'+b.dataset.id+'" allow="fullscreen" allowfullscreen></iframe>';P.classList.add("open")});
+function closeP(){P.classList.remove("open");F.innerHTML=""}
+P.onclick=e=>{if(e.target===P)closeP()};addEventListener("keydown",e=>{if(e.key==="Escape")closeP()});
+</script></body></html>

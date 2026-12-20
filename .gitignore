@@ -6,3 +6,4 @@ public/config.js
 
 .vercel
 .env*
+_archive/

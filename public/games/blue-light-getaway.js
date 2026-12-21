@@ -343,7 +343,7 @@
       if (c.ai) folks.push({ x: c.x - Math.sin(c.a) * 26, y: c.y + Math.cos(c.a) * 26, vx: 0, vy: 0, a: c.a, walk: 0, t: 5, shirt: pick(["#c9825a", "#6aa57c", "#b7b3d6"]) });
       cars = cars.filter(o => o !== c); cops = cops.filter(o => o !== c);
       if (c.cop) { c.cop = false; if (c.out) c.out.car = null; c.out = null; c.hp = Math.max(c.hp, 45); }
-      if (!c.mine) { stolen++; score += 50; popups.push({ x: c.x, y: c.y, t: 1.2, s: "+50 new ride" }); }
+      if (!c.mine) { const pol = c.kind === "cruiser" || c.kind === "fast" || c.kind === "swat"; stolen++; score += pol ? 150 : 50; popups.push({ x: c.x, y: c.y, t: 1.2, s: pol ? "+150 police car!" : "+50 new ride" }); }
       c.ai = null; c.accel = 1.5; c.steer = 0; c.mine = true;
       ride = c; player = c; bust = 0;
       sound.door();
@@ -960,9 +960,9 @@
     const near = ride ? null : nearestCar(), burning = ride && ride.hp < 18;
     let tip = "";
     if (state === "play" && !ending) {
-      if (burning) tip = "Your car is on fire! " + (touchy ? "Tap Get out" : "Press E to get out");
+      if (burning) tip = "Your car is on fire! " + (touchy ? "Tap Get out" : "Press Space to get out");
       else if (ride && ride.hp < 38) tip = "Car badly damaged. Find another one!";
-      else if (near) tip = touchy ? "Tap Get in" : "Press E to get in";
+      else if (near) tip = (touchy ? "Tap Get in" : "Press Space to get in") + (near.cop ? " the police car" : "");
       else if (!ride) tip = "Run! Find a car to take.";
     }
     set("tip", tip); $("tip").className = burning ? "hot" : "";
@@ -1014,13 +1014,13 @@
   }
 
   // ---------- input ----------
-  const MAP = { ArrowLeft: "left", KeyA: "left", ArrowRight: "right", KeyD: "right", ArrowDown: "brake", KeyS: "brake", Space: "boost", ShiftLeft: "boost", ArrowUp: "up", KeyW: "up" };
+  const MAP = { ArrowLeft: "left", KeyA: "left", ArrowRight: "right", KeyD: "right", ArrowDown: "brake", KeyS: "brake", ShiftLeft: "boost", ShiftRight: "boost", ArrowUp: "up", KeyW: "up" };
   addEventListener("keydown", e => {
     if (e.ctrlKey || e.metaKey || e.altKey) return;
     if (e.code === "KeyM" && !e.repeat) { mute(); return; }
     if ((e.code === "KeyP" || e.code === "Escape") && !e.repeat) { if (state === "play") pause(); else if (state === "pause") play(); return; }
     if (state !== "play") return;
-    if ((e.code === "KeyE" || e.code === "KeyF") && !e.repeat) swap();
+    if (e.code === "Space" || e.code === "KeyE" || e.code === "KeyF") { e.preventDefault(); if (!e.repeat) swap(); }
     else if (MAP[e.code]) { keys[MAP[e.code]] = true; e.preventDefault(); }
   });
   addEventListener("keyup", e => { if (MAP[e.code]) keys[MAP[e.code]] = false; });

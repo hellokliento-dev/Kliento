@@ -1,0 +1,39 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><title>Glow Roll · Kliento</title><meta name="description" content="An original endless rolling-ball game. Steer down a neon track, dodge the red blocks and don't fall off. Free to play in your browser on Kliento."><link rel="icon" href="/favicon.ico"><link rel="apple-touch-icon" href="/apple-touch-icon.png"><link rel="stylesheet" href="/style.css">
+<style>
+body{height:100vh;height:100dvh;display:flex;flex-direction:column;overflow:hidden}
+#stage{position:relative;flex:1;min-height:0;overflow:hidden;touch-action:none;user-select:none;-webkit-user-select:none;background:#020605}
+#stage [hidden]{display:none!important}
+#cv{position:absolute;inset:0;width:100%;height:100%;display:block}
+.hud{position:absolute;top:12px;left:14px;right:14px;display:flex;justify-content:space-between;align-items:flex-start;pointer-events:none;text-shadow:0 1px 4px #000}
+#dist{font-size:30px;font-weight:800;line-height:1;font-variant-numeric:tabular-nums}
+#speed,#hbest{font-size:13px;color:#dfe3ea;margin-top:5px;font-variant-numeric:tabular-nums}
+.tools{display:flex;gap:8px;justify-content:flex-end;pointer-events:auto}
+.tools button{background:rgba(23,26,33,.85);color:var(--text);border:1px solid var(--line);border-radius:9px;padding:8px 12px;font:600 13px system-ui,sans-serif;cursor:pointer}
+#mile{position:absolute;top:24%;left:50%;transform:translateX(-50%);font-size:40px;font-weight:800;text-shadow:0 2px 10px #000;pointer-events:none;opacity:0}
+#panel{position:absolute;inset:0;display:flex;padding:16px;background:rgba(6,10,10,.6);overflow:auto;touch-action:pan-y}
+.card{margin:auto;width:min(460px,100%);background:var(--card);border:1px solid var(--line);border-radius:18px;padding:24px;text-align:center}
+.card h1{font-size:32px}
+.card p{margin:0 0 12px;color:var(--muted)}
+#best{color:var(--text);font-weight:600;font-size:14px}
+#go{background:var(--accent);color:#0e1014;border:0;border-radius:12px;padding:13px 34px;font:700 17px system-ui,sans-serif;cursor:pointer;margin-bottom:14px}
+#go:hover{filter:brightness(1.1)}
+button:focus-visible{outline:3px solid #fff;outline-offset:2px}
+#how{font-size:13px;margin:0}
+</style></head><body data-page="games">
+<header class="top"><a class="logo" href="/">klient<span>o</span></a><nav><a href="/games" data-p="games">Games</a><a href="/books" data-p="books">Books</a><a href="/movies" data-p="movies">Movies</a></nav></header>
+<main id="stage">
+  <canvas id="cv" role="img" aria-label="A glowing ball rolling down a neon track"></canvas>
+  <div class="hud">
+    <div><div id="dist">0 m</div><div id="speed"></div><div id="hbest"></div></div>
+    <div class="tools"><button type="button" id="mute">Sound on</button><button type="button" id="pause" hidden>Pause</button></div>
+  </div>
+  <div id="mile" aria-live="polite"></div>
+  <div id="panel"><div class="card">
+    <h1 id="ptitle">Glow Roll</h1><p id="ptext"></p><p id="best"></p>
+    <button type="button" id="go">Start rolling</button>
+    <p id="how">Steer with ← → or A D. On a phone, hold the left or right side of the screen. P pauses, M mutes. Fall off the track or hit a red block and it's over.</p>
+  </div></div>
+</main>
+<noscript><p style="padding:24px">This game needs JavaScript turned on.</p></noscript>
+<script>document.querySelectorAll(".top nav a").forEach(a=>{if(a.dataset.p===document.body.dataset.page)a.classList.add("on")})</script>
+<script src="/games/glow-roll.js"></script></body></html>

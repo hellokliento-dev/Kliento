@@ -327,11 +327,15 @@
     if (ride) {
       const sp = Math.hypot(ride.vx, ride.vy), c = ride;
       let spot = null;
-      for (const o of [-Math.PI / 2, Math.PI / 2, Math.PI, 0]) {
-        const r = Math.abs(o) === Math.PI / 2 ? 27 : 36, x = c.x + Math.cos(c.a + o) * r, y = c.y + Math.sin(c.a + o) * r;
-        if (!solidAt(x, y, 9) && !carsNear(x, y, 24)) { spot = { x, y }; break; }
+      // Always get out: try the doors first, then anywhere clear nearby, then climb out where the car is.
+      for (const r of [27, 36, 48, 62]) {
+        for (const o of [-Math.PI / 2, Math.PI / 2, Math.PI, 0, -Math.PI / 4, Math.PI / 4, -3 * Math.PI / 4, 3 * Math.PI / 4]) {
+          const x = c.x + Math.cos(c.a + o) * r, y = c.y + Math.sin(c.a + o) * r;
+          if (!solidAt(x, y, 9) && (r > 36 || !carsNear(x, y, 24)) && clearLine(c.x, c.y, x, y, 4)) { spot = { x, y }; break; }
+        }
+        if (spot) break;
       }
-      if (!spot) { popups.push({ x: c.x, y: c.y, t: 1, s: "Door blocked!" }); return; }
+      if (!spot) spot = { x: c.x, y: c.y };
       Object.assign(me, spot, { vx: 0, vy: 0, a: c.a, kx: c.vx * .6, ky: c.vy * .6, safe: .8 });
       c.ai = null; c.frail = 1; c.mine = true; cars.push(c);
       ride = null; player = me; bust = 0;

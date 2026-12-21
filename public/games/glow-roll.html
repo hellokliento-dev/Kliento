@@ -6,6 +6,7 @@ body{height:100vh;height:100dvh;display:flex;flex-direction:column;overflow:hidd
 #cv{position:absolute;inset:0;width:100%;height:100%;display:block}
 .hud{position:absolute;top:12px;left:14px;right:14px;display:flex;justify-content:space-between;align-items:flex-start;pointer-events:none;text-shadow:0 1px 4px #000}
 #dist{font-size:30px;font-weight:800;line-height:1;font-variant-numeric:tabular-nums}
+#gems{font-size:18px;font-weight:800;color:#ffd84a;margin-top:6px;font-variant-numeric:tabular-nums}
 #speed,#hbest{font-size:13px;color:#dfe3ea;margin-top:5px;font-variant-numeric:tabular-nums}
 .tools{display:flex;gap:8px;justify-content:flex-end;pointer-events:auto}
 .tools button{background:rgba(23,26,33,.85);color:var(--text);border:1px solid var(--line);border-radius:9px;padding:8px 12px;font:600 13px system-ui,sans-serif;cursor:pointer}
@@ -24,14 +25,14 @@ button:focus-visible{outline:3px solid #fff;outline-offset:2px}
 <main id="stage">
   <canvas id="cv" role="img" aria-label="A glowing ball rolling down a neon track"></canvas>
   <div class="hud">
-    <div><div id="dist">0 m</div><div id="speed"></div><div id="hbest"></div></div>
+    <div><div id="dist">0 m</div><div id="gems"></div><div id="speed"></div><div id="hbest"></div></div>
     <div class="tools"><button type="button" id="mute">Sound on</button><button type="button" id="pause" hidden>Pause</button></div>
   </div>
   <div id="mile" aria-live="polite"></div>
   <div id="panel"><div class="card">
     <h1 id="ptitle">Glow Roll</h1><p id="ptext"></p><p id="best"></p>
     <button type="button" id="go">Start rolling</button>
-    <p id="how">Steer with ← → or A D. On a phone, hold the left or right side of the screen. P pauses, M mutes. Fall off the track or hit a red block and it's over.</p>
+    <p id="how">Steer with ← → or A D. On a phone, hold the left or right side of the screen. P pauses, M mutes. Grab the gold gems, and chain them for a bonus. Fall off the track or hit a red or orange block and it's over.</p>
   </div></div>
 </main>
 <noscript><p style="padding:24px">This game needs JavaScript turned on.</p></noscript>

@@ -1,0 +1,39 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><title>Rooftop Run · Kliento</title><meta name="description" content="An original endless runner across city rooftops at night. Jump, double jump, slide and stomp drones. Free to play in your browser on Kliento."><link rel="icon" href="/favicon.ico"><link rel="apple-touch-icon" href="/apple-touch-icon.png"><link rel="stylesheet" href="/style.css">
+<style>
+body{height:100vh;height:100dvh;display:flex;flex-direction:column;overflow:hidden}
+#stage{position:relative;flex:1;min-height:0;overflow:hidden;touch-action:none;user-select:none;-webkit-user-select:none;background:#070a1c}
+#stage [hidden]{display:none!important}
+#cv{position:absolute;inset:0;width:100%;height:100%;display:block}
+.hud{position:absolute;top:10px;left:14px;right:14px;display:flex;justify-content:space-between;align-items:flex-start;pointer-events:none;text-shadow:0 1px 4px #000;font-variant-numeric:tabular-nums}
+#dist{font-size:28px;font-weight:800;line-height:1}
+#coins{color:#ffd43b;font-weight:800;font-size:17px;margin-top:5px}
+#hbest{font-size:13px;color:#dfe3ea;margin-top:4px}
+.tools{display:flex;gap:8px;pointer-events:auto}
+.tools button{background:rgba(23,26,33,.85);color:var(--text);border:1px solid var(--line);border-radius:9px;padding:8px 12px;font:600 13px system-ui,sans-serif;cursor:pointer}
+#panel{position:absolute;inset:0;display:flex;padding:16px;background:rgba(7,8,22,.6);overflow:auto;touch-action:pan-y}
+.card{margin:auto;width:min(480px,100%);background:var(--card);border:1px solid var(--line);border-radius:18px;padding:24px;text-align:center}
+.card h1{font-size:32px}
+.card p{margin:0 0 12px;color:var(--muted)}
+#best{color:var(--text);font-weight:600;font-size:14px}
+#go{background:var(--accent);color:#0e1014;border:0;border-radius:12px;padding:13px 34px;font:700 17px system-ui,sans-serif;cursor:pointer;margin-bottom:14px}
+#go:hover{filter:brightness(1.1)}
+button:focus-visible{outline:3px solid #fff;outline-offset:2px}
+.how{font-size:13px;margin:0;text-align:left;display:grid;grid-template-columns:auto 1fr;gap:4px 12px;color:var(--muted)}
+.how b{color:var(--text);font-weight:600}
+.card p.turn{display:none;color:#ffd43b;font-size:13px}
+@media(orientation:portrait) and (max-width:700px){.card p.turn{display:block}}
+</style></head><body data-page="games">
+<header class="top"><a class="logo" href="/">klient<span>o</span></a><nav><a href="/games" data-p="games">Games</a><a href="/books" data-p="books">Books</a><a href="/movies" data-p="movies">Movies</a></nav></header>
+<main id="stage">
+  <canvas id="cv" role="img" aria-label="A runner racing across city rooftops at night"></canvas>
+  <div class="hud"><div><div id="dist">0 m</div><div id="coins"></div><div id="hbest"></div></div>
+    <div class="tools"><button type="button" id="mute">Sound on</button><button type="button" id="pause" hidden>Pause</button></div></div>
+  <div id="panel"><div class="card">
+    <h1 id="ptitle">Rooftop Run</h1><p id="ptext" aria-live="polite"></p><p id="best"></p>
+    <p class="turn">Tip: turn your phone sideways to see more of the road ahead.</p><button type="button" id="go">Start running</button>
+    <div class="how"><b>Space / ↑ / click</b><span>Jump; hold it to jump higher, press again in the air to double jump</span><b>↓ / S</b><span>Hold to slide under pipes and drones, or to drop faster in the air</span><b>Drones</b><span>Land on top of one to knock it out</span><b>Phone</b><span>Tap the right side to jump, hold the left side to slide</span><b>P · M</b><span>Pause · sound</span></div>
+  </div></div>
+</main>
+<noscript><p style="padding:24px">This game needs JavaScript turned on.</p></noscript>
+<script>document.querySelectorAll(".top nav a").forEach(a=>{if(a.dataset.p===document.body.dataset.page)a.classList.add("on")})</script>
+<script src="/games/rooftop-run.js"></script></body></html>

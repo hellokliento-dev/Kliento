@@ -1,0 +1,34 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><title>Brick Blitz · Kliento</title><meta name="description" content="An original brick-breaking game with power-ups, exploding bricks and handmade levels. Free to play in your browser on Kliento."><link rel="icon" href="/favicon.ico"><link rel="apple-touch-icon" href="/apple-touch-icon.png"><link rel="stylesheet" href="/style.css">
+<style>
+body{height:100vh;height:100dvh;display:flex;flex-direction:column;overflow:hidden}
+#stage{position:relative;flex:1;min-height:0;overflow:hidden;touch-action:none;user-select:none;-webkit-user-select:none;background:#06070f}
+#stage [hidden]{display:none!important}
+#cv{position:absolute;inset:0;width:100%;height:100%;display:block;cursor:none}
+.tools{position:absolute;top:10px;right:12px;display:flex;gap:8px}
+.tools button{background:rgba(23,26,33,.85);color:var(--text);border:1px solid var(--line);border-radius:9px;padding:8px 12px;font:600 13px system-ui,sans-serif;cursor:pointer}
+#panel{position:absolute;inset:0;display:flex;padding:16px;background:rgba(8,6,18,.62);overflow:auto;touch-action:pan-y}
+.card{margin:auto;width:min(480px,100%);background:var(--card);border:1px solid var(--line);border-radius:18px;padding:24px;text-align:center}
+.card h1{font-size:32px}
+.card p{margin:0 0 12px;color:var(--muted)}
+#best{color:var(--text);font-weight:600;font-size:14px}
+#go{background:var(--accent);color:#0e1014;border:0;border-radius:12px;padding:13px 34px;font:700 17px system-ui,sans-serif;cursor:pointer;margin-bottom:14px}
+#go:hover{filter:brightness(1.1)}
+button:focus-visible{outline:3px solid #fff;outline-offset:2px}
+.caps{display:grid;grid-template-columns:repeat(4,1fr);gap:8px 6px;margin:0 0 14px;font-size:12px;color:var(--muted)}
+.caps b{display:block;width:34px;height:16px;line-height:16px;margin:0 auto 3px;border-radius:8px;color:#101018;font-size:11px}
+#how{font-size:13px;margin:0}
+</style></head><body data-page="games">
+<header class="top"><a class="logo" href="/">klient<span>o</span></a><nav><a href="/games" data-p="games">Games</a><a href="/books" data-p="books">Books</a><a href="/movies" data-p="movies">Movies</a></nav></header>
+<main id="stage">
+  <canvas id="cv" role="img" aria-label="Brick-breaking playfield"></canvas>
+  <div class="tools"><button type="button" id="mute">Sound on</button><button type="button" id="pause" hidden>Pause</button></div>
+  <div id="panel"><div class="card">
+    <h1 id="ptitle">Brick Blitz</h1><p id="ptext" aria-live="polite"></p><p id="best"></p>
+    <button type="button" id="go">Start</button>
+    <div class="caps"><span><b style="background:#51e07a">W</b>Wide paddle</span><span><b style="background:#38d9f5">3</b>Multi-ball</span><span><b style="background:#ff5468">L</b>Lasers</span><span><b style="background:#ffd43b">S</b>Slow ball</span><span><b style="background:#b06cff">C</b>Catch</span><span><b style="background:#ff8a3d">F</b>Fireball</span><span><b style="background:#ff6ad5">+</b>Extra life</span><span><b style="background:#8a8fa6">−</b>Tiny paddle (avoid!)</span></div>
+    <p id="how">Move the paddle with the mouse, the arrow keys or your finger. Click, Space or lift your finger to launch. Grey bricks can't be broken; red ones explode. P pauses, M mutes.</p>
+  </div></div>
+</main>
+<noscript><p style="padding:24px">This game needs JavaScript turned on.</p></noscript>
+<script>document.querySelectorAll(".top nav a").forEach(a=>{if(a.dataset.p===document.body.dataset.page)a.classList.add("on")})</script>
+<script src="/games/brick-blitz.js"></script></body></html>
